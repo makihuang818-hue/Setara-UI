@@ -1,0 +1,6 @@
+      zoomT: 'translate(' + (st.px || 0) + 'px, ' + (st.py || 0) + 'px) scale(' + (st.z || 1) + ')',
+      zoomPct: Math.round((st.z || 1) * 100) + '%',
+      panCls: st.dragging ? 'panning' : (st.space ? 'pan-ready' : ''),
+      zin: () => this.zoomBy(1.25),
+      zout: () => this.zoomBy(0.8),
+      zreset: () => this.setState({ z: 1, px: 0, py: 0 }),

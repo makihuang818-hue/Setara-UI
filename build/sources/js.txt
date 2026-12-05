@@ -1,0 +1,36 @@
+      scrCls: 'scr-' + (st.scr || 'home'),
+      openStudio: () => this.setState({ scr: 'studio' }),
+      home: () => this.setState({ scr: 'home', goal: false, icons: false }),
+      openGoal: () => this.setState({ goal: true }),
+      closeGoal: () => this.setState({ goal: false }),
+      ...Object.fromEntries(['dB','dG','dP'].flatMap(k => { const o = !!(st.dd || {})[k]; return [[k + 'Cls', o ? 'gbox dd open' : 'gbox dd'], [k + 'Exp', o ? 'true' : 'false'], [k + 'Tog', () => this.setState({ dd: { ...(this.state.dd || {}), [k]: !o } })]]; })),
+      icoOv: st.icons ? 'icoov' : 'icoov hidden',
+      icoOn: st.icons ? 'true' : 'false',
+      icoTgCls: st.icons ? 'itog on' : 'itog',
+      scrOn: st.icons ? 'false' : 'true',
+      showScreen: () => this.setState({ icons: false }),
+      showIcons: () => this.setState({ icons: true, scr: 'studio', goal: false }),
+      togIcons: () => this.setState(this.state.icons ? { icons: false } : { icons: true, scr: 'studio', goal: false }),
+      goalOv: st.goal ? 'goalov' : 'goalov hidden',
+      clockStr: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '  ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+      tabs: ['Jazz IG','T&C IG','T&C Substack','LinkedIn','Setara','Seda','Founder Sessions','Sales','Investors','Culture','L&C Strategy','Hiring','Jazz website','Training'].map(label => ({ label, cls: label === (st.tab || 'LinkedIn') ? 'tabp on' : 'tabp', pick: () => this.setState({ tab: label }) })),
+      ...(() => {
+        const G = GOALITEMS, gd = st.gd || {};
+        const mk = (si) => G[si][1].map((it, i) => {
+          const [t, m, owner, time, rnd] = it; const k = si + '-' + i, on = !!gd[k];
+          return { t, m, on: on ? 'true' : 'false', cls: on ? 'dn' : '',
+            owner: owner || '', ocls: owner ? 'own own-' + owner.toLowerCase() : 'hidden',
+            time: time ? time : 'not started', tcls: time ? 'tm' : 'tm q',
+            rnd: 'R' + (rnd || 0), rcls: rnd ? 'np' : 'np ghost',
+            pick: () => this.setState({ gd: { ...(this.state.gd || {}), [k]: !on } }) };
+        });
+        const gW = mk(0), gB = mk(1), gG = mk(2);
+        const all = [].concat(...G.map((s, si) => s[1].map((it, i) => [it[0], !!gd[si + '-' + i]])));
+        const doneN = all.filter(x => x[1]).length;
+        const posts = 1 + all.filter(x => x[1] && x[0].startsWith('Pick the post')).length;
+        const tmpl = 1 + all.filter(x => x[1] && x[0].startsWith('Build template')).length;
+        const open = (l) => l.filter(x => x.cls !== 'dn').length;
+        return { gW, gB, gG, nW: open(gW), nB: open(gB), nG: open(gG),
+          mPosts: Math.min(posts, 16) + ' of 16 posts final', mTmpl: Math.min(tmpl, 3) + ' of 3 templates',
+          mGoing: (all.length - doneN) + ' tasks still going', mDays: daysLeft + ' days left' };
+      })(),

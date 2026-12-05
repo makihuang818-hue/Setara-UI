@@ -1,0 +1,11 @@
+.zclip{position:absolute;left:0;top:60px;width:2000px;height:943px;overflow:hidden;background:#1c1520}.zw{position:absolute;left:0;top:0;width:2000px;height:943px;transform-origin:0 0;will-change:transform}
+.pan-ready,.pan-ready *{cursor:grab!important}
+.panning,.panning *{cursor:grabbing!important;user-select:none}
+.zctl{position:absolute;right:18px;bottom:52px;z-index:50;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(28,22,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.28);font:500 13px/1 Inter,system-ui,sans-serif;color:#f6efe6}
+.zctl button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#f6efe6;font:500 20px/34px Inter,system-ui,sans-serif;cursor:pointer;padding:0}
+.zctl button:hover{background:rgba(255,255,255,.14)}
+.zctl button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.zctl .zfit{width:auto;padding:0 14px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.12)}
+.zpct{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.zhint{padding:0 12px 0 8px;color:#cbbfb3;font-size:12px;white-space:nowrap}
+.zhint kbd{font:500 11px/1 Inter,sans-serif;background:rgba(255,255,255,.14);border-radius:4px;padding:2px 5px;color:#fff}
